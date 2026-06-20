@@ -1,0 +1,189 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Layout ── */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  flex: 1;
+}
+
+nav {
+  background: #2b6cb0;
+  color: #fff;
+  padding: 0.875rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #bee3f8;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover { color: #fff; }
+
+nav .brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-right: auto;
+}
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Buttons ── */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.btn-primary { background: #2b6cb0; color: #fff; }
+.btn-primary:hover { background: #2c5282; }
+.btn-primary:disabled { background: #a0aec0; cursor: not-allowed; }
+
+.btn-secondary { background: #e2e8f0; color: #2d3748; }
+.btn-secondary:hover { background: #cbd5e0; }
+
+.btn-danger { background: #e53e3e; color: #fff; }
+.btn-danger:hover { background: #c53030; }
+
+/* ── Typography ── */
+h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+p  { line-height: 1.6; color: #4a5568; }
+
+/* ── Upload zone ── */
+.drop-zone {
+  border: 2px dashed #a0aec0;
+  border-radius: 8px;
+  padding: 2.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drop-zone.over { border-color: #2b6cb0; background: #ebf8ff; }
+.drop-zone input { display: none; }
+
+/* ── Progress bar ── */
+.progress-wrap {
+  background: #e2e8f0;
+  border-radius: 99px;
+  height: 8px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.progress-fill {
+  background: #2b6cb0;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+
+/* ── Option buttons ── */
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover:not(:disabled) { border-color: #2b6cb0; background: #ebf8ff; }
+.option-btn.selected { border-color: #2b6cb0; background: #ebf8ff; }
+.option-btn.correct  { border-color: #38a169; background: #f0fff4; }
+.option-btn.wrong    { border-color: #e53e3e; background: #fff5f5; }
+.option-btn:disabled { cursor: default; }
+
+.option-label {
+  font-weight: 700;
+  color: #2b6cb0;
+  min-width: 1.25rem;
+}
+
+/* ── Result row ── */
+.result-row {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  border-left: 4px solid transparent;
+}
+.result-row.correct { background: #f0fff4; border-color: #38a169; }
+.result-row.wrong   { background: #fff5f5; border-color: #e53e3e; }
+
+/* ── Score badge ── */
+.score-badge {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2b6cb0;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+/* ── Table ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.65rem 0.9rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #f7fafc; font-weight: 600; color: #4a5568; }
+tr:last-child td { border-bottom: none; }
+
+/* ── Preview table ── */
+.preview-table { overflow-x: auto; margin: 1rem 0; }
+
+/* ── Misc ── */
+.flex-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.mt1 { margin-top: 0.5rem; }
+.mt2 { margin-top: 1rem; }
+.mt3 { margin-top: 1.5rem; }
+.text-muted { color: #718096; font-size: 0.88rem; }
+.text-success { color: #38a169; }
+.text-danger  { color: #e53e3e; }
+
+.error-box {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: #c53030;
+  margin-top: 1rem;
+}
+
+input[type="number"], input[type="range"] { font-size: 1rem; }
+input[type="number"] {
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  width: 80px;
+}
